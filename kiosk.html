@@ -1089,5 +1089,47 @@ window.pushNewQueueEntry = async function(newEntry) {
     });
   })();
 </script>
+<script>
+(function () {
+  const FADE_AFTER_MS = 3000;
+  const FADE_DURATION_MS = 500;
+  const timers = new WeakMap();
+
+  function scheduleFade(el) {
+    if (!el || timers.has(el)) return;
+
+    const timer = setTimeout(() => {
+      el.style.transition = `opacity ${FADE_DURATION_MS}ms ease`;
+      el.style.opacity = "0";
+
+      setTimeout(() => {
+        el.style.display = "none";
+        timers.delete(el);
+      }, FADE_DURATION_MS);
+    }, FADE_AFTER_MS);
+
+    timers.set(el, timer);
+  }
+
+  function scanStatusBoxes() {
+    document.querySelectorAll("div, p, span, section").forEach((el) => {
+      if (el.children.length > 0) return;
+      const text = (el.textContent || "").trim();
+      if (text.startsWith("Request sent for ")) {
+        el.style.opacity = "1";
+        el.style.display = "";
+        scheduleFade(el);
+      }
+    });
+  }
+
+  const observer = new MutationObserver(scanStatusBoxes);
+  observer.observe(document.body, {
+    childList: true,
+    subtree: true,
+    characterData: true
+  });
+})();
+</script>
 </body>
 </html>
