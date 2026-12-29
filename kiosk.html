@@ -83,7 +83,29 @@
       border-color: #94a3b8;
       box-shadow: 0 0 14px rgba(100, 116, 139, 0.30);
     }
-  </style>
+    
+  .portal-locked-blur {
+    filter: blur(8px);
+    pointer-events: none;
+    user-select: none;
+    transition: filter 0.25s ease;
+  }
+
+  .dtr-embed-wrap {
+    width: 100%;
+    height: 410px;
+    overflow: hidden;
+    background: #061326;
+  }
+
+  .dtr-embed-frame {
+    width: 133.33%;
+    height: 545px;
+    border: 0;
+    transform: scale(0.75);
+    transform-origin: top left;
+  }
+</style>
 </head>
 <body class="antialiased selection:bg-brand-100 selection:text-brand-900 min-h-screen flex flex-col">
 
@@ -229,41 +251,49 @@
 
       </div>
 
-      <!-- RIGHT: Privacy-Safe Live Lobby Queue Monitor (Queue No. + Status Only) -->
-      <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-        <div class="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50/70">
-          <div>
-            <h3 class="font-bold text-base text-slate-900">Live Lobby Queue Monitor</h3>
-            <p class="text-xs text-slate-500">Now Serving & Waiting Ticket Numbers</p>
+      <!-- RIGHT: Live Lobby Queue Monitor + DTR Kiosk -->
+      <div class="lg:col-span-5 flex flex-col gap-6">
+        <!-- Privacy-Safe Live Lobby Queue Monitor (Queue No. + Status Only) -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50/70">
+            <div>
+              <h3 class="font-bold text-base text-slate-900">Live Lobby Queue Monitor</h3>
+              <p class="text-xs text-slate-500">Now Serving & Waiting Ticket Numbers</p>
+            </div>
+            <span id="lobby-count-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-brand-50 text-brand-800 border border-brand-200">
+              0 In Queue
+            </span>
           </div>
-          <span id="lobby-count-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-brand-50 text-brand-800 border border-brand-200">
-            0 In Queue
-          </span>
+
+          <div id="lobby-monitor-list" class="divide-y divide-slate-200 max-h-[580px] overflow-y-auto">
+            <div class="p-10 text-center text-sm text-slate-500">
+              No queue tickets currently active.
+            </div>
+          </div>
         </div>
 
-        <div id="lobby-monitor-list" class="divide-y divide-slate-200 max-h-[580px] overflow-y-auto">
-          <div class="p-10 text-center text-sm text-slate-500">
-            No queue tickets currently active.
+        <!-- Compact DTR Embed Card (Below Queue Monitor) -->
+        <section id="gcc-dtr-embed-section" class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="px-4 py-3 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-extrabold text-slate-900">NEU-Guidance and Counseling Center DTR</h2>
+              <p class="text-xs text-slate-500">Staff &amp; Counselor Daily Time Record Kiosk</p>
+            </div>
+            <a href="https://script.google.com/macros/s/AKfycbyw9SiBnh9Xicfs1s5I__-5dwGMcfruJk3fUOFg5CBt4IyUtksgesTsX5CNWdTel_h9/exec" target="_blank" rel="noopener" class="text-xs font-bold text-brand-700 hover:underline">Open DTR in New Tab &rarr;</a>
           </div>
-        </div>
+          <div class="dtr-embed-wrap">
+            <iframe
+              src="https://script.google.com/macros/s/AKfycbyw9SiBnh9Xicfs1s5I__-5dwGMcfruJk3fUOFg5CBt4IyUtksgesTsX5CNWdTel_h9/exec"
+              title="NEU-GCC DTR"
+              class="dtr-embed-frame"
+              loading="lazy"
+              allow="clipboard-write"
+            ></iframe>
+          </div>
+        </section>
       </div>
 
     </div>
-
-    <section id="gcc-dtr-embed-section" class="max-w-7xl mx-auto px-4 sm:px-6 pb-10">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-        <div class="px-5 py-3.5 border-b border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-extrabold text-slate-900">NEU-Guidance and Counseling Center DTR</h2>
-            <p class="text-xs text-slate-500">Staff &amp; Counselor Daily Time Record Kiosk</p>
-          </div>
-          <a href="https://script.google.com/macros/s/AKfycbyw9SiBnh9Xicfs1s5I__-5dwGMcfruJk3fUOFg5CBt4IyUtksgesTsX5CNWdTel_h9/exec" target="_blank" rel="noopener" class="text-xs font-bold text-brand-700 hover:underline">Open DTR in New Tab &rarr;</a>
-        </div>
-        <div class="w-full bg-slate-900">
-          <iframe src="https://script.google.com/macros/s/AKfycbyw9SiBnh9Xicfs1s5I__-5dwGMcfruJk3fUOFg5CBt4IyUtksgesTsX5CNWdTel_h9/exec" title="NEU-GCC DTR" class="w-full border-0" style="height: 620px;" loading="lazy" allow="clipboard-write"></iframe>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- Firebase Live Cloud Sync Engine -->
