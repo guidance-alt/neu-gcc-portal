@@ -218,6 +218,98 @@
           </form>
         </div>
 
+     <!-- REQUEST LINK CARDBOX -->
+<section
+  aria-labelledby="request-link-heading"
+  class="mt-6 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden"
+>
+  <div class="px-5 py-4 border-b border-slate-200 bg-slate-50/70 flex items-center justify-between gap-3">
+    <div>
+      <h2 id="request-link-heading" class="text-base font-bold text-slate-900">Request Link</h2>
+      <p class="text-xs text-slate-500">Select forms to send and enter the recipient's email address</p>
+    </div>
+    <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-teal-50 text-teal-800 border border-teal-200">
+      NEU Workspace
+    </span>
+  </div>
+
+  <form id="request-link-form" class="p-5 space-y-5">
+    <fieldset class="space-y-2.5">
+      <legend class="text-xs font-semibold text-slate-700 mb-2">
+        Forms / Links to Request <span class="text-slate-400 font-normal">(Select at least one)</span>
+      </legend>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-teal-600/50 hover:bg-teal-50/30 cursor-pointer transition">
+          <input
+            type="checkbox"
+            name="request_forms"
+            value="Individual Inventory"
+            class="w-4 h-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600"
+          />
+          <span class="text-sm font-medium text-slate-800">Individual Inventory</span>
+        </label>
+
+        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-teal-600/50 hover:bg-teal-50/30 cursor-pointer transition">
+          <input
+            type="checkbox"
+            name="request_forms"
+            value="Exit Interview"
+            class="w-4 h-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600"
+          />
+          <span class="text-sm font-medium text-slate-800">Exit Interview</span>
+        </label>
+
+        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-teal-600/50 hover:bg-teal-50/30 cursor-pointer transition">
+          <input
+            type="checkbox"
+            name="request_forms"
+            value="Needs Assessment Survey"
+            class="w-4 h-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600"
+          />
+          <span class="text-sm font-medium text-slate-800">Needs Assessment Survey</span>
+        </label>
+
+        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 hover:border-teal-600/50 hover:bg-teal-50/30 cursor-pointer transition">
+          <input
+            type="checkbox"
+            name="request_forms"
+            value="PHQ 9"
+            class="w-4 h-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600"
+          />
+          <span class="text-sm font-medium text-slate-800">PHQ 9</span>
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
+      <div class="flex-1">
+        <label for="request-email" class="block text-xs font-semibold text-slate-700 mb-1">
+          Email Address <span class="text-rose-600">*</span>
+        </label>
+        <input
+          id="request-email"
+          name="email"
+          type="email"
+          required
+          placeholder="name@neu.edu.ph"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600"
+        />
+      </div>
+
+      <button
+        id="request-send-btn"
+        type="submit"
+        class="px-6 py-2.5 rounded-xl bg-teal-800 hover:bg-teal-900 disabled:opacity-60 text-white font-bold text-sm tracking-wide shadow-xs transition cursor-pointer"
+      >
+        SEND
+      </button>
+    </div>
+
+    <div id="request-status" class="hidden text-xs rounded-xl px-3.5 py-2.5 border"></div>
+  </form>
+</section>
+        
         <!-- VIEW B: Issued Queue Ticket Receipt -->
         <div id="ticket-view" class="hidden text-center py-4 space-y-5">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -885,5 +977,117 @@ window.pushNewQueueEntry = async function(newEntry) {
     syncKioskCounselorDropdown();
     setInterval(syncKioskCounselorDropdown, 5000);
   </script>
+<script>
+  (() => {
+    const REQUEST_LINK_URLS = {
+      "Individual Inventory":
+        "https://script.google.com/a/macros/neu.edu.ph/s/AKfycbyjqGGS5wVoaVt0oTIRzSYNgN5E_4yGU2482TK8rAB4mjPoOsOOKpyXQaBW-Y-IlyBG/exec",
+      "Exit Interview":
+        "https://script.google.com/a/macros/neu.edu.ph/s/AKfycbzEIEtyjVtHZTyQOi2J0wRZlDsh0EGkNLedlJuU2TqPJiraII9aarQTZYY4FBwGz27O/exec",
+      "Needs Assessment Survey":
+        "https://script.google.com/a/macros/neu.edu.ph/s/AKfycbwUrQNicBJIz8hRt5agd9Il7ezClgk4c74FhHszO3PwH0fxhIb9YHJxr-AfSDIu0HQN/exec",
+      "PHQ 9":
+        "https://script.google.com/a/macros/neu.edu.ph/s/AKfycbxLjYqyhcEUC070X1k05gJQ9VynwDVq3IRvfrneeMVp0l0HFLf7wFnUgX6y4-TTp1-m/exec",
+    };
+
+    const formEl = document.getElementById("request-link-form");
+    const emailEl = document.getElementById("request-email");
+    const sendBtn = document.getElementById("request-send-btn");
+    const statusEl = document.getElementById("request-status");
+
+    if (!formEl || !emailEl || !sendBtn || !statusEl) return;
+
+    function getCurrentBuilding() {
+      const params = new URLSearchParams(window.location.search);
+      return (params.get("building") || "MAIN").toUpperCase();
+    }
+
+    function showStatus(type, message) {
+      statusEl.classList.remove("hidden");
+      if (type === "warn") {
+        statusEl.className =
+          "text-xs rounded-xl px-3.5 py-2.5 border bg-amber-50 text-amber-800 border-amber-200";
+      } else if (type === "error") {
+        statusEl.className =
+          "text-xs rounded-xl px-3.5 py-2.5 border bg-rose-50 text-rose-800 border-rose-200";
+      } else {
+        statusEl.className =
+          "text-xs rounded-xl px-3.5 py-2.5 border bg-emerald-50 text-emerald-800 border-emerald-200";
+      }
+      statusEl.textContent = message;
+    }
+
+    formEl.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const selectedForms = Array.from(
+        formEl.querySelectorAll('input[name="request_forms"]:checked')
+      ).map((input) => input.value);
+
+      const email = emailEl.value.trim();
+
+      if (selectedForms.length === 0) {
+        showStatus("warn", "Please select at least one form before clicking SEND.");
+        return;
+      }
+
+      if (!email) {
+        showStatus("warn", "Please enter an email address.");
+        return;
+      }
+
+      const building = getCurrentBuilding();
+      const requestedAt = new Date().toISOString();
+
+      sendBtn.disabled = true;
+      sendBtn.textContent = "SENDING...";
+
+      const outcomes = await Promise.allSettled(
+        selectedForms.map(async (formName) => {
+          const url = REQUEST_LINK_URLS[formName];
+          if (!url) throw new Error(`Missing URL for ${formName}`);
+
+          await fetch(url, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              email,
+              form: formName,
+              forms: selectedForms,
+              building,
+              requestedAt,
+            }),
+          });
+
+          return formName;
+        })
+      );
+
+      const succeeded = outcomes
+        .filter((r) => r.status === "fulfilled")
+        .map((r) => r.value);
+      const failed = outcomes
+        .filter((r) => r.status === "rejected")
+        .map((r) => r.reason?.message || "Unknown error");
+
+      sendBtn.disabled = false;
+      sendBtn.textContent = "SEND";
+
+      if (failed.length === 0) {
+        showStatus(
+          "ok",
+          `Request sent for ${succeeded.join(", ")} to ${email} (${building}).`
+        );
+        formEl.reset();
+      } else {
+        showStatus(
+          "error",
+          `Some requests failed (${failed.join("; ")}). Sent: ${succeeded.join(", ") || "none"}.`
+        );
+      }
+    });
+  })();
+</script>
 </body>
 </html>
